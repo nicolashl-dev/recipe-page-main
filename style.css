@@ -1,0 +1,373 @@
+/* ============================================
+   FRONTEND MENTOR — RECIPE PAGE
+   ============================================
+   Design tokens replicated from the challenge
+   style guide as closely as possible.
+   ============================================ */
+
+/* ── Design Tokens ─────────────────────────── */
+:root {
+  /* Colors */
+  --clr-white:          hsl(0, 0%, 100%);
+  --clr-stone-100:      hsl(30, 54%, 90%);
+  --clr-stone-150:      hsl(30, 18%, 87%);
+  --clr-stone-600:      hsl(30, 10%, 34%);
+  --clr-stone-900:      hsl(24, 5%, 18%);
+  --clr-brown-800:      hsl(14, 45%, 36%);
+  --clr-rose-800:       hsl(332, 51%, 32%);
+  --clr-rose-50:        hsl(330, 100%, 98%);
+
+  /* Typography */
+  --ff-serif:   'Young Serif', Georgia, serif;
+  --ff-sans:    'Outfit', sans-serif;
+
+  --fw-regular:  400;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* Font sizes */
+  --fs-body:          1rem;        /* 16px */
+  --fs-section-title: 1.75rem;     /* 28px */
+  --fs-page-title:    2.25rem;     /* 36px */
+
+  /* Spacing */
+  --space-100: 0.5rem;
+  --space-150: 0.75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+  --space-1600: 8rem;
+
+  /* Border radius */
+  --br-card:  0.75rem;
+  --br-image: 0.75rem;
+}
+
+
+/* ── CSS Reset ──────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+
+/* ── Base Styles ────────────────────────────── */
+body {
+  background-color: var(--clr-stone-100);
+  color: var(--clr-stone-600);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: var(--space-1600);
+}
+
+/* Remove default list styles */
+ul,
+ol {
+  list-style: none;
+}
+
+/* ── Main layout ────────────────────────────── */
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ── Recipe Card ────────────────────────────── */
+.recipe-card {
+  background-color: var(--clr-white);
+  border-radius: var(--br-card);
+  max-width: 46rem;   /* 736px */
+  width: 100%;
+  overflow: hidden;
+  padding: var(--space-500);
+  padding-block-start: var(--space-500);
+}
+
+
+/* ── Hero Image ─────────────────────────────── */
+.recipe-image img {
+  border-radius: var(--br-image);
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 656 / 300;
+}
+
+
+/* ── Recipe Content ─────────────────────────── */
+.recipe-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+  margin-block-start: var(--space-400);
+}
+
+
+/* ── Recipe Header ──────────────────────────── */
+.recipe-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.recipe-title {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-page-title);
+  font-weight: var(--fw-regular);
+  color: var(--clr-stone-900);
+  line-height: 1;
+}
+
+.recipe-description {
+  color: var(--clr-stone-600);
+  line-height: 1.5;
+}
+
+
+/* ── Preparation Time Box ───────────────────── */
+.prep-time {
+  background-color: var(--clr-rose-50);
+  border-radius: var(--br-card);
+  padding: var(--space-300);
+}
+
+.prep-time__title {
+  font-family: var(--ff-sans);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  color: var(--clr-rose-800);
+  margin-block-end: var(--space-200);
+}
+
+.prep-time__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  padding-inline-start: var(--space-200);
+}
+
+.prep-time__list li {
+  list-style: disc;
+  list-style-position: outside;
+  padding-inline-start: var(--space-200);
+  color: var(--clr-stone-600);
+}
+
+.prep-time__list li::marker {
+  color: var(--clr-rose-800);
+  font-size: 0.75rem;
+}
+
+
+/* ── Shared Section Title ───────────────────── */
+.section-title {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-section-title);
+  font-weight: var(--fw-regular);
+  color: var(--clr-brown-800);
+  margin-block-end: var(--space-300);
+}
+
+
+/* ── Ingredients ────────────────────────────── */
+.ingredients__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  padding-inline-start: var(--space-200);
+}
+
+.ingredients__list li {
+  list-style: disc;
+  list-style-position: outside;
+  padding-inline-start: var(--space-200);
+  color: var(--clr-stone-600);
+}
+
+.ingredients__list li::marker {
+  color: var(--clr-brown-800);
+  font-size: 0.75rem;
+}
+
+
+/* ── Divider ────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--clr-stone-150);
+}
+
+
+/* ── Instructions ───────────────────────────── */
+.instructions__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  padding-inline-start: var(--space-200);
+  counter-reset: instruction-counter;
+}
+
+.instructions__list li {
+  list-style: decimal;
+  list-style-position: outside;
+  padding-inline-start: var(--space-200);
+  color: var(--clr-stone-600);
+}
+
+.instructions__list li::marker {
+  font-weight: var(--fw-bold);
+  color: var(--clr-brown-800);
+}
+
+
+/* ── Shared Bold Helper ─────────────────────── */
+.bold {
+  font-weight: var(--fw-bold);
+  color: var(--clr-stone-900);
+}
+
+
+/* ── Nutrition ──────────────────────────────── */
+.nutrition__description {
+  color: var(--clr-stone-600);
+  margin-block-end: var(--space-300);
+}
+
+.nutrition__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition__table tr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-block: var(--space-150);
+  border-bottom: 1px solid var(--clr-stone-150);
+}
+
+.nutrition__table tr:first-child {
+  border-top: none;
+}
+
+.nutrition__table tr:last-child {
+  border-bottom: none;
+}
+
+.nutrition__label {
+  color: var(--clr-stone-600);
+  padding-inline-start: var(--space-400);
+}
+
+.nutrition__value {
+  font-weight: var(--fw-bold);
+  color: var(--clr-brown-800);
+}
+
+
+/* ── Attribution ────────────────────────────── */
+.attribution {
+  margin-block-start: var(--space-300);
+  font-size: 0.6875rem;  /* 11px */
+  text-align: center;
+  color: var(--clr-stone-600);
+}
+
+.attribution a {
+  color: var(--clr-rose-800);
+  text-decoration: none;
+  font-weight: var(--fw-semibold);
+}
+
+.attribution a:hover,
+.attribution a:focus-visible {
+  text-decoration: underline;
+}
+
+
+/* ── Accessibility: Focus Styles ────────────── */
+:focus-visible {
+  outline: 3px solid var(--clr-rose-800);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* ============================================
+   RESPONSIVE — Mobile first
+   The mobile layout removes the card padding,
+   extends the image to full bleed, and adjusts
+   spacing/typography as specified in the design.
+   ============================================ */
+
+/* Mobile (< 48rem / 768px) */
+@media (max-width: 47.999rem) {
+  body {
+    background-color: var(--clr-white);
+    padding-block: 0;
+    align-items: stretch;
+  }
+
+  .recipe-card {
+    border-radius: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .recipe-image img {
+    border-radius: 0;
+    aspect-ratio: unset;
+    height: 10.75rem; /* ~172px — matches mobile screenshot */
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .recipe-content {
+    padding: var(--space-400);
+    gap: var(--space-300);
+    margin-block-start: var(--space-400);
+  }
+
+  .recipe-title {
+    font-size: 2.25rem;
+  }
+}
+
+/* Tablet & Desktop (≥ 48rem / 768px) */
+@media (min-width: 48rem) {
+  body {
+    padding-block: var(--space-1600);
+  }
+
+  .recipe-card {
+    padding: var(--space-500);
+  }
+
+  .recipe-image img {
+    border-radius: var(--br-image);
+  }
+}
